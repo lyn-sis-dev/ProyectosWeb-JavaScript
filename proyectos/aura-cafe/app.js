@@ -22,7 +22,12 @@ let cart = [];
 let currentItemForCustomization = null;
 let orderType = 'delivery'; // 'delivery' or 'pickup'
 
-// Render Menu Items
+// Si una foto falla, muestra la imagen de respaldo (definida en menu.js)
+function usarImagenRespaldo(img) {
+    if (img.src !== IMAGEN_RESPALDO) img.src = IMAGEN_RESPALDO;
+}
+
+// Dibuja las tarjetas del menú
 function renderMenu() {
     const grid = document.getElementById('menuGrid');
     const emptyState = document.getElementById('emptyMenuState');
@@ -45,26 +50,23 @@ function renderMenu() {
 
     filtered.forEach(item => {
         const card = document.createElement('div');
-        card.className = 'bg-white rounded-3xl p-5 shadow-sm border border-aura-pinkDark/20 flex flex-col justify-between hover:shadow-md hover:border-aura-rose transition-all duration-300 group';
+        card.className = 'menu-card';
         card.innerHTML = `
-            <div>
-                <div class="relative overflow-hidden rounded-2xl mb-4 h-48">
-                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-aura-espresso text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
-                        ${item.tag}
-                    </span>
-                </div>
-                <div class="flex justify-between items-start gap-2 mb-2">
-                    <h3 class="font-serif font-bold text-aura-espresso text-lg group-hover:text-aura-rose transition-colors">${item.title}</h3>
-                    <span class="font-bold text-aura-mochaDark text-base font-serif">Q${item.price.toFixed(2)}</span>
-                </div>
-                <p class="text-aura-espresso/65 text-xs leading-relaxed mb-4">${item.desc}</p>
+            <div class="menu-card__foto">
+                <img src="${item.image}" alt="${item.title}" width="800" height="600" loading="lazy" onerror="usarImagenRespaldo(this)">
+                <span class="menu-card__etiqueta">${item.tag}</span>
             </div>
-
-            <button onclick="openCustomizeModal('${item.id}')" class="w-full bg-aura-pink/60 hover:bg-aura-rose hover:text-white text-aura-espresso font-semibold text-xs py-3 rounded-2xl transition-all flex items-center justify-center gap-2">
-                <i class="fa-solid fa-plus text-xs"></i>
-                <span>Agregar al Pedido</span>
-            </button>
+            <div class="menu-card__texto">
+                <div class="menu-card__titulo">
+                    <h3>${item.title}</h3>
+                    <span class="menu-card__precio">Q${item.price.toFixed(2)}</span>
+                </div>
+                <p>${item.desc}</p>
+                <button type="button" onclick="openCustomizeModal('${item.id}')" class="menu-card__boton">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    <span>Agregar al Pedido</span>
+                </button>
+            </div>
         `;
         grid.appendChild(card);
     });

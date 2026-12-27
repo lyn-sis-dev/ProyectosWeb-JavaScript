@@ -224,20 +224,20 @@
     </section>
 
     <!-- Interactive Menu & Delivery Section -->
-    <section id="menu" class="py-16 md:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="menu" class="menu-cafe py-16 md:py-24">
+        <div class="menu-cafe__contenido max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Section Header -->
             <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                <span class="text-aura-rose font-semibold text-xs tracking-widest uppercase">Selección Exclusiva</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aura-espresso">Nuestro Menú de Especialidad</h2>
-                <p class="text-aura-espresso/70 text-sm">Elige tus bebidas y repostería preferida. Haz tu pedido directamente para delivery o pickup.</p>
+                <span class="menu-cafe__antetitulo font-semibold text-xs tracking-widest uppercase">Selección Exclusiva</span>
+                <h2 class="menu-cafe__titulo font-serif text-3xl sm:text-5xl font-bold">Nuestro Menú de Especialidad</h2>
+                <p class="menu-cafe__bajada">Elige tus bebidas y repostería preferida. Haz tu pedido directamente para delivery o pickup.</p>
             </div>
 
             <!-- Search and Filter Bar -->
             <div class="max-w-3xl mx-auto mb-10 space-y-4">
                 <div class="relative">
-                    <input type="text" id="menuSearch" onkeyup="filterMenu()" placeholder="Buscar por nombre (ej. Latte, Matcha, Croissant)..." class="w-full bg-white border border-aura-pinkDark/30 rounded-full py-3.5 pl-12 pr-4 text-sm text-aura-espresso placeholder-aura-espresso/40 focus:outline-none focus:ring-2 focus:ring-aura-rose/50 shadow-sm">
+                    <input type="text" id="menuSearch" onkeyup="filterMenu()" aria-label="Buscar en el menú" placeholder="Buscar por nombre (ej. Latte, Matcha, Croissant)..." class="w-full bg-white border border-aura-pinkDark/30 rounded-full py-3.5 pl-12 pr-4 text-sm text-aura-espresso placeholder-aura-espresso/40 focus:outline-none focus:ring-2 focus:ring-aura-rose/50 shadow-sm">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-aura-espresso/40"></i>
                 </div>
 
@@ -421,7 +421,7 @@
             </button>
 
             <div class="flex items-center gap-4">
-                <img id="modalItemImage" src="" alt="" class="w-20 h-20 rounded-2xl object-cover shadow-sm">
+                <img id="modalItemImage" alt="" onerror="usarImagenRespaldo(this)" class="w-20 h-20 rounded-2xl object-cover shadow-sm">
                 <div>
                     <span id="modalItemTag" class="text-[10px] uppercase tracking-wider font-bold text-aura-rose bg-aura-pink/60 px-2.5 py-0.5 rounded-full">Bebida</span>
                     <h3 id="modalItemTitle" class="font-serif text-xl font-bold text-aura-espresso">Nombre</h3>

@@ -25,3 +25,173 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
+
+/* ==========================================================
+   Sección «Nuestro Menú de Especialidad»
+   Para cambiar el fondo, reemplaza el enlace de --menu-fondo.
+   ========================================================== */
+.menu-cafe {
+    --menu-fondo: url("https://images.pexels.com/photos/97815/pexels-photo-97815.jpeg?auto=compress&cs=tinysrgb&w=1600");
+    --crema: #FAF6F0;
+    --espresso: #2C1E16;
+    --tostado: #8A5A3C;
+    --arena: #EADBC8;
+    --matcha: #56753A;
+
+    position: relative;
+    isolation: isolate;
+    background-color: var(--espresso);
+    background-image: var(--menu-fondo);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Capa oscura y cálida entre la foto y el contenido */
+.menu-cafe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(44, 30, 22, 0.84) 0%, rgba(44, 30, 22, 0.58) 45%, rgba(44, 30, 22, 0.78) 100%);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+/* Fondo fijo solo en computadora: en el teléfono hace lento el desplazamiento */
+@media (min-width: 1024px) and (hover: hover) {
+    .menu-cafe {
+        background-attachment: fixed;
+    }
+}
+
+/* Encabezado */
+.menu-cafe__antetitulo { color: #E9C9A3; }
+.menu-cafe__titulo { color: var(--crema); }
+.menu-cafe__bajada { color: #EFE4D6; }
+#emptyMenuState p { color: var(--crema); }
+#emptyMenuState button { color: #E9C9A3; }
+
+/* Buscador y filtros. app.js cambia las clases del filtro activo; aquí solo se colorea */
+#menuSearch {
+    background: var(--crema);
+    border-color: var(--arena);
+    color: var(--espresso);
+}
+#menuSearch::placeholder { color: #75645A; }
+
+#menu .cat-btn {
+    background: var(--crema);
+    border: 1px solid var(--arena);
+    color: var(--espresso);
+}
+#menu .cat-btn:hover { background: var(--arena); }
+#menu .cat-btn.bg-aura-espresso {
+    background: var(--matcha);
+    border-color: var(--matcha);
+    color: #FFFFFF;
+}
+
+/* Tarjetas */
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--crema);
+    border: 1px solid var(--arena);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 28px rgba(20, 11, 6, 0.28);
+    transition: box-shadow 0.3s ease;
+}
+.menu-card:hover { box-shadow: 0 16px 38px rgba(20, 11, 6, 0.42); }
+
+.menu-card__foto {
+    position: relative;
+    margin: 0.75rem 0.75rem 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: var(--arena);
+}
+.menu-card__foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.menu-card:hover .menu-card__foto img { transform: scale(1.05); }
+
+.menu-card__etiqueta {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--crema);
+    box-shadow: 0 2px 8px rgba(20, 11, 6, 0.35);
+    color: var(--espresso);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.menu-card__texto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.125rem 1.25rem 1.25rem;
+}
+.menu-card__titulo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.menu-card__titulo h3 {
+    color: var(--espresso);
+    font-family: "Playfair Display", serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.menu-card__precio {
+    flex-shrink: 0;
+    color: var(--tostado);
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+.menu-card__texto p {
+    margin: 0.5rem 0 1.25rem;
+    color: #5C493E;
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.menu-card__boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 48px;
+    margin-top: auto;
+    border-radius: 0.875rem;
+    background: var(--matcha);
+    color: #FFFFFF;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+.menu-card__boton:hover { background: var(--espresso); }
+.menu-card__boton:focus-visible,
+#menu .cat-btn:focus-visible {
+    outline: 3px solid var(--matcha);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-card,
+    .menu-card__foto img,
+    .menu-card__boton { transition: none; }
+    .menu-card:hover .menu-card__foto img { transform: none; }
+}
