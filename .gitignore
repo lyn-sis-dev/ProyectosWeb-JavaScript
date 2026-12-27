@@ -1,0 +1,13 @@
+# Secretos
+.env
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporales
+tempCodeRunnerFile.*
+*.tmp
+node_modules/

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planta de Reciclaje Automatizada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Matemática Discreta · Proyecto de árboles</p>
+      <h1>Planta de reciclaje automatizada</h1>
+    </div>
+    <p class="lede">Echa residuos en la tolva. La banda los lleva por cinco sensores y cada sensor responde sí o no. Esas respuestas forman un árbol binario de decisión.</p>
+  </header>
+
+  <div class="main">
+    <section class="left" aria-label="Simulación 3D">
+      <div class="stage" id="stage">
+        <canvas id="c" role="img" aria-label="Planta de reciclaje en 3D con banda transportadora, sensores y seis contenedores"></canvas>
+        <div class="hud"><span>En la banda <b id="onBelt">0</b></span><span id="pausedTag" hidden>En pausa</span></div>
+        <p class="hint">Arrastra para girar · rueda o pellizco para acercar</p>
+      </div>
+      <div class="controls">
+        <div class="group">
+          <button class="btn primary" id="btnRandom" type="button">Echar basura</button>
+          <button class="btn" id="btnPlay" type="button" aria-pressed="false">Pausar</button>
+        </div>
+        <div class="group">
+          <span class="lbl">Echar</span>
+          <div class="chips" id="dropChips"></div>
+        </div>
+        <div class="group">
+          <label class="lbl" for="speed">Velocidad</label>
+          <input id="speed" type="range" min="0.5" max="3" step="0.25" value="1">
+          <output id="speedVal" for="speed">1×</output>
+        </div>
+        <label class="check"><input id="auto" type="checkbox" checked> Automático</label>
+        <div class="group">
+          <span class="lbl">Vista</span>
+          <button class="btn" type="button" data-view="persp">Perspectiva</button>
+          <button class="btn" type="button" data-view="top">Planta</button>
+          <button class="btn" type="button" data-view="side">Lateral</button>
+        </div>
+        <button class="btn" id="btnReset" type="button">Reiniciar conteo</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-label="Árbol de decisión">
+        <h2>Árbol de decisión</h2>
+        <svg id="tree" class="tree" viewBox="0 0 360 480" role="img" aria-label="Árbol binario con cinco preguntas y seis destinos"></svg>
+        <p class="decision" id="decision">Echa un residuo para ver su recorrido por el árbol.</p>
+      </section>
+      <section class="panel" aria-label="Contenedores">
+        <h2>Contenedores</h2>
+        <ul class="bins" id="bins"></ul>
+        <dl class="sum">
+          <div><dt>Procesados</dt><dd id="total">0</dd></div>
+          <div><dt>Preguntas promedio</dt><dd id="avg">0.0</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+
+  <section class="math" aria-label="El árbol en números">
+    <div>
+      <h2>El árbol en números</h2>
+      <dl class="facts">
+        <div><dt>Nodos internos</dt><dd>5</dd></div>
+        <div><dt>Hojas</dt><dd>6</dd></div>
+        <div><dt>Altura</dt><dd>5</dd></div>
+        <div><dt>Nodos totales</dt><dd>11</dd></div>
+      </dl>
+      <p>Cada pregunta es un nodo interno con dos hijos: la respuesta Sí y la respuesta No. Por eso es un árbol binario lleno, y en esos árboles las hojas son siempre una más que los nodos internos: 5 + 1 = 6.</p>
+      <p>Las hojas son los seis destinos. El peor caso son 5 preguntas, para papel y para rechazo. El mejor caso es 1 pregunta, para orgánico. Poner primero el sensor del material más frecuente baja el promedio de preguntas.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Destino</th><th>Preguntas</th><th>Respuestas</th></tr></thead>
+        <tbody id="mathRows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
