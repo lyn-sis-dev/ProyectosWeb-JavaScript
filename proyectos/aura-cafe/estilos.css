@@ -31,7 +31,7 @@ body {
    Para cambiar el fondo, reemplaza el enlace de --menu-fondo.
    ========================================================== */
 .menu-cafe {
-    --menu-fondo: url("https://images.pexels.com/photos/97815/pexels-photo-97815.jpeg?auto=compress&cs=tinysrgb&w=1600");
+    --menu-fondo: url("img/fondo-menu.jpg");
     --crema: #FAF6F0;
     --espresso: #2C1E16;
     --tostado: #8A5A3C;

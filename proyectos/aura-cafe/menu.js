@@ -20,7 +20,7 @@ const menuItems = [
         title: 'Matcha Laté Caliente',
         price: 35.00,
         tag: 'Popular',
-        image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&crop=top&w=800&h=600&q=80',
+        image: 'img/matcha-caliente.jpg',
         desc: 'Matcha ceremonial pura con microespuma de leche de avena o almendra vaporizada.',
         hasMilkOption: true
     },
@@ -30,7 +30,7 @@ const menuItems = [
         title: 'Iced Strawberry Matcha',
         price: 42.00,
         tag: 'Recomendado',
-        image: 'https://images.pexels.com/photos/8134134/pexels-photo-8134134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=600',
+        image: 'img/matcha-fresa.jpg',
         desc: 'Base de puré de fresas casero, leche fría y vertido de matcha verde intenso sobre hielo.',
         hasMilkOption: true
     },
@@ -40,7 +40,7 @@ const menuItems = [
         title: 'Iced Vanilla Matcha Cream',
         price: 40.00,
         tag: 'Frío',
-        image: 'https://images.pexels.com/photos/35852545/pexels-photo-35852545.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=600',
+        image: 'img/matcha-vainilla.jpg',
         desc: 'Matcha frío infundido con vainilla natural y topped con crema suave de leche.',
         hasMilkOption: true
     },
@@ -52,7 +52,7 @@ const menuItems = [
         title: 'Aura Rose Latte',
         price: 38.00,
         tag: 'Firma Aura',
-        image: 'https://images.pexels.com/photos/29261560/pexels-photo-29261560.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=600',
+        image: 'img/rose-latte.jpg',
         desc: 'Doble espresso especialidad, infusión de agua de rosas y jarabe suave de vainilla orgánica.',
         hasMilkOption: true
     },
@@ -62,7 +62,7 @@ const menuItems = [
         title: 'Flat White de Origen',
         price: 34.00,
         tag: 'Clásico',
-        image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=800&h=600&q=80',
+        image: 'img/flat-white.jpg',
         desc: 'Dos shots de espresso ristretto cubiertos con una capa fina de leche aterciopelada.',
         hasMilkOption: true
     },
@@ -72,7 +72,7 @@ const menuItems = [
         title: 'Filtrado V60 Artesanal',
         price: 32.00,
         tag: 'Especialidad',
-        image: 'https://images.pexels.com/photos/9784908/pexels-photo-9784908.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=600',
+        image: 'img/v60.jpg',
         desc: 'Extracción limpia en goteo que resalta notas a jazmín, miel y durazno.',
         hasMilkOption: false
     },
@@ -84,7 +84,7 @@ const menuItems = [
         title: 'Iced Espresso Tonic',
         price: 35.00,
         tag: 'Refrescante',
-        image: 'https://images.pexels.com/photos/12540640/pexels-photo-12540640.png?auto=compress&cs=tinysrgb&fit=crop&w=800&h=600',
+        image: 'img/espresso-tonic.jpg',
         desc: 'Agua tónica artesanal con hielo, shot doble espresso frío y toque de rodaja de naranja.',
         hasMilkOption: false
     },
@@ -94,7 +94,7 @@ const menuItems = [
         title: 'Cold Brew Rose Cloud',
         price: 38.00,
         tag: 'Firma',
-        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&h=600&q=80',
+        image: 'img/cold-brew.jpg',
         desc: 'Café macerado en frío durante 18 horas con una nube de crema rosada de almendras.',
         hasMilkOption: true
     },
@@ -106,7 +106,7 @@ const menuItems = [
         title: 'Croissant de Almendras',
         price: 30.00,
         tag: 'Recién Horneado',
-        image: 'https://images.pexels.com/photos/5436431/pexels-photo-5436431.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=800&h=600',
+        image: 'img/croissant.jpg',
         desc: 'Crujiente hojaldre francés relleno de crema frangipane y láminas tostadas de almendra.',
         hasMilkOption: false,
         hasSweetnessOption: false
@@ -117,7 +117,7 @@ const menuItems = [
         title: 'Avocado Toast & Huevos Pochados',
         price: 60.00,
         tag: 'Brunch',
-        image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&h=600&q=80',
+        image: 'img/avocado-toast.jpg',
         desc: 'Pan de masa madre con crema de aguacate fresco, semillas, brotes y huevo orgánico.',
         hasMilkOption: false,
         hasSweetnessOption: false
